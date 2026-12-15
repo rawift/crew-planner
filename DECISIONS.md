@@ -7,15 +7,15 @@
 
 ### The function that chooses
 
-In chooseBestPlan function in selection.js 
+In [chooseBestPlan](src/selection.js#L50) function in [selection.js](src/selection.js)
 
 ### How it chooses, step by step
 
-1. First we remove all illegal duties this line this function isLegalDuty in rules.js file tell weather a duty is legal or not
+1. First we remove all illegal duties this line this function [isLegalDuty](src/rules.js#L50) in [rules.js](src/rules.js) file tell weather a duty is legal or not
 
 2. Then we know there is maximum limit of 2 crew so we make all combinations of plan by selecting 0 duty, any 1 duty , any 2 duty because 2 crew at max can do 2 duty (1 duty each), any 1 duty (1 crew is doing  and other is ideal), 0 duty (both are ideal)
 
-   this function combinations in selection.js file return combination of each plan
+   this function [combinations](src/selection.js#L31) in [selection.js](src/selection.js) file return combination of each plan
 
    For Example
 
@@ -27,9 +27,9 @@ In chooseBestPlan function in selection.js
 
 3. So for each plan which check duties have shared leg or shared flight or not we skip that plan and only calculate score for the rest plans
 
-4. This function planScore in selection.js returns a list, [−legs, crews, wait], number of crew that flies (maximum 2 as per rule), negative of number of leg or flights
+4. This function [planScore](src/selection.js#L10) in [selection.js](src/selection.js) returns a list, [−legs, crews, wait], number of crew that flies (maximum 2 as per rule), negative of number of leg or flights
 
-5. Then compareScores in selection.js  compares the plans one number at a time:
+5. Then [compareScores](src/selection.js#L21) in [selection.js](src/selection.js) compares the plans one number at a time:
    - First it compares legs covered if they're different that decides it.
    - Only if legs covered is tied does it look at crews.
    - Only if crews is also tied does it look at wait.
@@ -117,7 +117,7 @@ P1 + P2 and P3 + P4 both cover all 4 legs with 2 crews, so waiting time decides:
 
 ### The choice I made
 
-We check every possible plan (brute force). In chooseBestPlan function in selection.js file we use the combinations function to make every plan of 0, 1 or 2 legal duties. Then we skip plans where duties share a leg, score the rest with planScore and keep the best one.
+We check every possible plan (brute force). In [chooseBestPlan](src/selection.js#L50) function in [selection.js](src/selection.js) file we use the [combinations](src/selection.js#L31) function to make every plan of 0, 1 or 2 legal duties. Then we skip plans where duties share a leg, score the rest with [planScore](src/selection.js#L10) and keep the best one.
 
 ### The alternative I set aside
 
@@ -127,6 +127,7 @@ It is faster and easy to write, but it can miss the best plan. Taking the longes
 
 For Example (same as in the test)
 
+```
 LONG  = [L1, L2, L3]   3 legs
 LEFT  = [L1, L4]       2 legs
 RIGHT = [L5, L3]       2 legs
@@ -136,6 +137,7 @@ Greedy      → takes LONG first, LEFT shares L1, RIGHT shares L3
 
 Brute force → checks every pair, LEFT and RIGHT share no leg
               so [LEFT, RIGHT] → 4 legs covered
+```
 
 ### Why I picked my choice
 
@@ -151,18 +153,18 @@ What we give up
 
 ### The test that would catch a mistake
 
-**Test name:** taking the longest duty first loses coverage
+**Test name:** [taking the longest duty first loses coverage](tests/selection.test.js#L38)
 
-**File:** tests/selection.test.js
+**File:** [tests/selection.test.js](tests/selection.test.js)
 
 **The mistake it catches, and how:**
 
-Mistake: chooseBestPlan stops checking every combination and starts acting greedy. For example it takes the longest legal duty and stops early, or combinations forgets some pairs like [LEFT, RIGHT].
+Mistake: [chooseBestPlan](src/selection.js#L50) stops checking every combination and starts acting greedy. For example it takes the longest legal duty and stops early, or [combinations](src/selection.js#L31) forgets some pairs like [LEFT, RIGHT].
 
 What the test checks
 
 1. It builds the LONG, LEFT, RIGHT example above
-2. It runs a greedy function longestDutyFirst and checks that it picks only [LONG] with 3 legs. This proves the example really traps a greedy approach
-3. It runs chooseBestPlan and checks that it picks [LEFT, RIGHT] with 4 legs
+2. It runs a greedy function [longestDutyFirst](tests/selection.test.js#L16) and checks that it picks only [LONG] with 3 legs. This proves the example really traps a greedy approach
+3. It runs [chooseBestPlan](src/selection.js#L50) and checks that it picks [LEFT, RIGHT] with 4 legs
 
-What would fail: if the mistake were there, chooseBestPlan would return [LONG] (3 legs) instead of [LEFT, RIGHT] (4 legs). So the last two checks, `assert.deepEqual(sorted(selected), ["LEFT", "RIGHT"])` and `assert.equal(legsCovered(selected, proposals), 4)`, would fail.
+What would fail: if the mistake were there, [chooseBestPlan](src/selection.js#L50) would return [LONG] (3 legs) instead of [LEFT, RIGHT] (4 legs). So the last two checks, [`assert.deepEqual(sorted(selected), ["LEFT", "RIGHT"])`](tests/selection.test.js#L56) and [`assert.equal(legsCovered(selected, proposals), 4)`](tests/selection.test.js#L57), would fail.
