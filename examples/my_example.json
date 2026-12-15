@@ -1,0 +1,17 @@
+{
+  "legs": [
+    { "id": "F1", "origin": "M", "destination": "N", "depart": 100, "arrive": 120 },
+    { "id": "F2", "origin": "N", "destination": "O", "depart": 135, "arrive": 155 },
+    { "id": "F3", "origin": "O", "destination": "P", "depart": 170, "arrive": 185 },
+    { "id": "F4", "origin": "P", "destination": "Q", "depart": 215, "arrive": 230 }
+  ],
+  "proposals": {
+    "P1": ["F1", "F2", "F3"],
+    "P2": ["F4"],
+    "P3": ["F1", "F2"],
+    "P4": ["F3", "F4"]
+  },
+  "updates": [
+    { "name": "F3-lands-late", "leg": "F3", "depart": 170, "arrive": 195 }
+  ]
+}
