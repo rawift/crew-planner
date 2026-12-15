@@ -7,7 +7,7 @@
 
 ### The function that chooses
 
-In chooseBestPlan function in selection.js file we ->
+In chooseBestPlan function in selection.js 
 
 ### How it chooses, step by step
 
